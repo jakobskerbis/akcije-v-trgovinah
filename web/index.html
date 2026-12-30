@@ -2,53 +2,363 @@
 <html lang="sl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akcije SI – podatki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akcije SI</title>
+<meta name="description" content="Akcije slovenskih trgovin na enem mestu">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#107a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Akcije SI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-  :root { --bg:#fff; --fg:#1b1b1f; --muted:#666; --line:#e3e3e8; --ok:#1a7f37; --err:#c62828; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141417; --fg:#ececf1; --muted:#a0a0aa; --line:#2c2c33; --ok:#3fb950; --err:#ff6b6b; } }
-  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:860px; margin:0 auto; }
-  h1 { font-size:22px; margin:8px 0 4px; }
-  p { color:var(--muted); margin:0 0 16px; }
-  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
-  td.num { text-align:right; }
-  .ok { color:var(--ok); } .error { color:var(--err); }
-  ul { padding-left:18px; } a { color:inherit; }
-  .wrap { overflow-x:auto; }
+:root { --bg:#f3f5f3; --card:#fff; --fg:#17201b; --muted:#56625b; --line:#d9dfda; --brand:#107a4a; --on-brand:#fff; --soft:#e1f0e7; --soft-fg:#0b5a36; --sale:#c8141a; --warn:#fff3d6; --warn-fg:#5f4300; font-size:17px; color-scheme:light; }
+:root.big { font-size:21px; }
+@media (prefers-color-scheme:dark) { :root { --bg:#101512; --card:#1a211d; --fg:#edf2ee; --muted:#a6b3ab; --line:#313b35; --brand:#3fae78; --on-brand:#06140c; --soft:#1d3a2a; --soft-fg:#a9e3c4; --sale:#ff7a76; --warn:#3b2f12; --warn-fg:#ffdf9a; color-scheme:dark; } }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--fg); font:1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding-bottom:calc(5.2rem + env(safe-area-inset-bottom)); -webkit-text-size-adjust:100%; }
+button,input,select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+a { color:var(--brand); }
+:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+.w { max-width:1100px; margin:0 auto; padding:0 14px; }
+header { background:var(--bg); position:sticky; top:0; z-index:5; padding-top:env(safe-area-inset-top); border-bottom:1px solid var(--line); }
+.top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:10px 0 8px; }
+h1 { font-size:1.35rem; margin:0; letter-spacing:-.01em; }
+.upd { font-size:.8rem; color:var(--muted); text-align:right; }
+#q { width:100%; min-height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 14px; background:var(--card); margin-bottom:10px; font-size:1.05rem; -webkit-appearance:none; appearance:none; }
+.row { display:flex; gap:8px; overflow-x:auto; margin:0 -14px; padding:4px 14px 10px; scrollbar-width:none; }
+.row::-webkit-scrollbar { display:none; }
+.chip { flex:none; min-height:44px; padding:0 15px; border-radius:22px; border:1.5px solid var(--line); background:var(--card); white-space:nowrap; }
+.chip[aria-pressed=true] { background:var(--brand); border-color:var(--brand); color:var(--on-brand); font-weight:600; }
+.seg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 6px; }
+.seg .chip { padding:4px 6px; white-space:normal; line-height:1.15; border-radius:12px; font-size:.95rem; }
+.sel { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sel label { font-size:.8rem; color:var(--muted); min-width:0; }
+select { display:block; width:100%; min-height:46px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); padding:0 10px; margin-top:3px; font-size:1rem; color:var(--fg); }
+.chk { display:flex; align-items:center; gap:10px; min-height:46px; margin-top:4px; }
+.chk input { width:22px; height:22px; accent-color:var(--brand); flex:none; }
+.count { color:var(--muted); font-size:.9rem; margin:4px 0 10px; }
+.grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; display:grid; grid-template-columns:5.2rem 1fr; gap:6px 12px; }
+.pic { width:5.2rem; height:5.2rem; background:#fff; border-radius:10px; display:grid; place-items:center; overflow:hidden; position:relative; }
+.pic img { max-width:100%; max-height:100%; object-fit:contain; }
+.off { align-self:start; margin-top:6px; background:var(--sale); color:#fff; font-weight:700; border-radius:7px; text-align:center; padding:1px 0; width:5.2rem; }
+@media (prefers-color-scheme:dark) { .off { background:#c8262a; } }
+.store { display:inline-block; font-size:.78rem; font-weight:700; padding:1px 8px; border-radius:6px; }
+.name { font-weight:600; margin:4px 0 2px; overflow-wrap:anywhere; line-height:1.25; }
+.price { font-size:1.55rem; font-weight:750; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.old { color:var(--muted); font-size:.95rem; margin-left:6px; }
+.sm { font-size:.85rem; color:var(--muted); }
+.need { display:inline-block; background:var(--warn); color:var(--warn-fg); border-radius:6px; padding:1px 8px; font-size:.85rem; font-weight:600; margin:3px 4px 0 0; }
+.act { grid-column:1/-1; display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:4px; }
+.btn { min-height:46px; border-radius:11px; border:1.5px solid var(--brand); background:transparent; color:var(--brand); font-weight:600; padding:6px 16px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+.btn.main { background:var(--brand); color:var(--on-brand); }
+.btn.on { background:var(--soft); color:var(--soft-fg); border-color:transparent; }
+.btn.quiet { border-color:var(--line); color:var(--fg); font-weight:500; }
+.more { width:100%; margin:14px 0; }
+nav { position:fixed; inset:auto 0 0; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); z-index:6; }
+nav div { display:grid; grid-template-columns:repeat(4,1fr); max-width:640px; margin:0 auto; }
+nav button { border:0; background:none; min-height:4rem; color:var(--muted); font-size:.8rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; position:relative; }
+nav svg { width:1.5rem; height:1.5rem; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+nav button[aria-current=page] { color:var(--brand); font-weight:700; }
+.badge { position:absolute; top:5px; left:calc(50% + 7px); background:var(--sale); color:#fff; border-radius:10px; min-width:20px; font-size:.72rem; font-weight:700; padding:0 5px; }
+@media (prefers-color-scheme:dark) { .badge { background:#c8262a; } }
+h2 { font-size:1.15rem; margin:22px 0 8px; }
+.box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+.box p { margin:6px 0; } .box h3 { margin:0 0 4px; font-size:1.05rem; }
+.box ol { padding-left:1.4em; margin:8px 0; } .box li { margin:6px 0; }
+.box img.cup { width:100%; max-width:420px; border-radius:10px; background:#fff; display:block; margin:8px 0; }
+summary { min-height:44px; display:flex; align-items:center; color:var(--brand); font-weight:600; cursor:pointer; }
+.notice { background:var(--warn); color:var(--warn-fg); border-radius:12px; padding:10px 14px; margin:10px 0; }
+.notice a { color:inherit; }
+.install { display:grid; grid-template-columns:3.2rem 1fr; gap:4px 12px; align-items:center; margin-top:12px; }
+.install img { width:3.2rem; border-radius:12px; }
+.install .act { margin-top:6px; }
+.item { display:grid; grid-template-columns:1fr auto; align-items:center; border-top:1px solid var(--line); }
+.item:first-of-type { border-top:0; }
+.item .chk { padding:8px 0; margin:0; }
+.item.done .t { text-decoration:line-through; color:var(--muted); }
+.x { border:0; background:none; width:44px; height:44px; font-size:1.4rem; color:var(--muted); }
+.add { display:grid; grid-template-columns:1fr auto; gap:8px; margin:14px 0; }
+.add input { min-width:0; min-height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 12px; background:var(--card); }
+.st { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid var(--line); } .st:first-child { border-top:0; }
+.empty { text-align:center; padding:36px 12px; color:var(--muted); }
+.acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Akcije SI – podatki</h1>
-  <p id="gen">Nalagam …</p>
-  <div class="wrap"><table id="t"><thead><tr><th>Veriga</th><th>Stanje</th><th class="num">Izdelkov</th><th>Opombe</th></tr></thead><tbody></tbody></table></div>
-  <h2>Datoteke</h2>
-  <ul>
-    <li><a href="offers.json">offers.json</a> – akcijske ponudbe</li>
-    <li><a href="coupons.json">coupons.json</a> – kuponi in ugodnosti</li>
-    <li><a href="meta.json">meta.json</a> – stanje virov, kategorije, katalogi</li>
-    <li><a href="guide.json">guide.json</a> – vodič po aplikacijah in programih zvestobe</li>
-    <li><a href="history.json">history.json</a> – zgodovina cen</li>
-    <li><a href="report.md">report.md</a> – poročilo in neuvrščeni izdelki</li>
-  </ul>
-  <p>Zasebni projekt za osebno, nekomercialno rabo. Podatki so last trgovcev; veljajo podatki v trgovini.</p>
+<header><div class="w">
+  <div class="top"><h1 id="title">Akcije</h1><div class="upd" id="upd" role="status">Nalagam …</div></div>
+  <input id="q" type="search" placeholder="Išči, npr. kava, sir, piščanec" aria-label="Iskanje po akcijah" autocomplete="off" enterkeyhint="search">
+</div></header>
+
+<main class="w">
+  <section id="v-akcije">
+    <div class="box install" id="install" hidden></div>
+    <div id="msg"></div>
+    <div id="controls" hidden>
+      <div class="seg" id="groups" role="group" aria-label="Skupina izdelkov"></div>
+      <div class="row" id="stores" role="group" aria-label="Trgovine"></div>
+      <div class="sel">
+        <label>Vrsta<select id="cat"></select></label>
+        <label>Razvrsti<select id="sort">
+          <option value="disc">Popust</option><option value="price">Cena</option>
+          <option value="unit">Cena na kg / l</option><option value="end">Konec akcije</option>
+        </select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="nocard"> Samo akcije brez kartice ali aplikacije</label>
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <div class="grid" id="list"></div>
+    <button class="btn more" id="more" hidden>Pokaži več</button>
+  </section>
+  <section id="v-seznam" hidden></section>
+  <section id="v-kuponi" hidden></section>
+  <section id="v-pomoc" hidden></section>
 </main>
+
+<nav aria-label="Meni"><div>
+  <button data-v="akcije"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Akcije</button>
+  <button data-v="seznam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Seznam<span class="badge" id="badge" hidden></span></button>
+  <button data-v="kuponi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3zM14 7v2M14 11v2M14 15v2"/></svg>Kuponi</button>
+  <button data-v="pomoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg>Pomoč</button>
+</div></nav>
+
 <script>
-fetch("meta.json").then(r => r.json()).then(m => {
-  document.getElementById("gen").textContent = "Zadnji zajem: " + new Date(m.generatedAt).toLocaleString("sl-SI") + " · ponudb: " + m.stats.offers;
-  const tb = document.querySelector("#t tbody");
-  for (const s of m.sources) {
-    const tr = document.createElement("tr");
-    const notes = [s.error, ...(s.notes || [])].filter(Boolean).join("; ");
-    for (const [txt, cls] of [[s.chain, ""], [s.status, s.status], [String(s.count), "num"], [notes, ""]]) {
-      const td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td);
-    }
-    tb.appendChild(tr);
+"use strict";
+const RAW = "https://raw.githubusercontent.com/jakobskerbis/akcije-v-trgovinah/data/";
+const BASES = location.protocol.startsWith("http") ? ["./", RAW] : [RAW];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url = u => /^https:\/\//i.test(u || "") ? esc(u) : "";
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem("akcije." + k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("akcije." + k, JSON.stringify(v)); } catch {} }
+};
+const eur = v => v.toLocaleString("sl-SI", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const day = s => { const [, m, d] = s.split("-"); return +d + ". " + +m + "."; };
+const plural = (n, a, b, c, d) => { const m = n % 100; return n + " " + (m === 1 ? a : m === 2 ? b : m === 3 || m === 4 ? c : d); };
+
+let offers = [], meta = null, coupons = [], guide = null, loadedAt = 0, shown = 40, filtered = [];
+let list = store.get("seznam", []); if (!Array.isArray(list)) list = [];
+const f = Object.assign({ group: "hrana", stores: [], cat: "", sort: "disc", nocard: false }, store.get("filter", {}));
+const saveF = () => store.set("filter", f);
+
+/* ---------- iskanje: enako pravilo kot v aplikacijah (predpone zaradi sklonov) ---------- */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const words = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+const stem = w => w.length <= 3 ? w : w.length <= 5 ? w.slice(0, -1) : w.slice(0, -2);
+
+/* Cena na enoto: Mercatorjeva spletna trgovina pogosto vrne zastarelo, zato jo izračunamo iz cene in pakiranja. */
+function unitOf(o) {
+  if (o.chain !== "mercator") return o.unitPrice && o.unit ? [o.unitPrice, o.unit] : null;
+  if (o.packSize === "za kg") return [o.price, "kg"];
+  const m = [...o.name.matchAll(/(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|dl|l)(?![a-zčšž0-9])/gi)];
+  if (m.length !== 1) return null;
+  const u = m[0][3].toLowerCase(), q = (+m[0][1] || 1) * parseFloat(m[0][2].replace(",", ".")) * { kg: 1, g: .001, l: 1, dl: .1, cl: .01, ml: .001 }[u];
+  return q > 0 ? [o.price / q, u.endsWith("g") ? "kg" : "l"] : null;
+}
+
+/* ---------- podatki ---------- */
+async function getJson(name) {
+  let err;
+  for (const b of BASES) {
+    try { const r = await fetch(b + name, { cache: "no-cache" }); if (r.ok) return await r.json(); err = new Error(r.status); }
+    catch (e) { err = e; }
   }
-}).catch(() => { document.getElementById("gen").textContent = "meta.json ni dosegljiv."; });
+  throw err;
+}
+async function load() {
+  $("upd").textContent = "Nalagam …";
+  try {
+    const [o, m] = await Promise.all([getJson("offers.json"), getJson("meta.json")]);
+    offers = o.offers; meta = m; loadedAt = Date.now();
+    const home = new Set(m.categories.filter(c => c.section === "dom").map(c => c.id));
+    for (const x of offers) { x._w = words(x.name + " " + (x.brand || "") + " " + x.chain); [x.unitPrice, x.unit] = (!home.has(x.category) && unitOf(x)) || [null, null]; }
+    const d = new Date(m.generatedAt), t = new Date(), y = new Date(Date.now() - 864e5);
+    const when = iso(d) === iso(t) ? "danes" : iso(d) === iso(y) ? "včeraj" : d.getDate() + ". " + (d.getMonth() + 1) + ".";
+    $("upd").textContent = "Osveženo " + when + " ob " + d.getHours() + "." + String(d.getMinutes()).padStart(2, "0");
+    $("msg").innerHTML = Date.now() - d > 2 * 864e5 ? '<p class="notice">Cene niso sveže. Pred nakupom jih preveri v trgovini.</p>' : "";
+    $("controls").hidden = false;
+    setup(); render();
+  } catch {
+    if (offers.length) { $("upd").textContent = "Brez povezave"; return; }
+    $("upd").textContent = "";
+    $("msg").innerHTML = '<div class="empty"><p>Akcij ni bilo mogoče naložiti. Preveri internetno povezavo.</p><button class="btn main" id="retry">Poskusi znova</button></div>';
+    $("retry").onclick = load;
+  }
+  Promise.allSettled([getJson("coupons.json"), getJson("guide.json")]).then(([c, g]) => {
+    if (c.value) coupons = c.value.coupons; if (g.value) guide = g.value;
+    if (view === "kuponi") drawCoupons(); if (view === "pomoc") drawHelp();
+  });
+}
+const chain = id => meta?.chains.find(c => c.id === id) || { name: id, color: "#555" };
+const ink = hex => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b > .2 ? "#111" : "#fff"; };
+const tag = id => { const c = chain(id); return `<span class="store" style="background:${esc(c.color)};color:${ink(c.color)}">${esc(c.name)}</span>`; };
+
+/* ---------- akcije ---------- */
+const GROUPS = [["hrana", "Hrana in pijača", c => c.food], ["dnevno", "Drogerija in čistila", c => !c.food && c.section === "zivila"], ["dom", "Dom, vrt in ostalo", c => c.section === "dom"]];
+const groupCats = () => meta.categories.filter(GROUPS.find(g => g[0] === f.group)[2]);
+function setup() {
+  if (!GROUPS.some(g => g[0] === f.group)) f.group = "hrana";
+  if (!groupCats().some(c => c.id === f.cat)) f.cat = "";
+  $("groups").innerHTML = GROUPS.map(g => `<button class="chip" data-g="${g[0]}" aria-pressed="${g[0] === f.group}">${g[1]}</button>`).join("");
+  const have = new Set(offers.map(o => o.chain));
+  f.stores = f.stores.filter(s => have.has(s));
+  $("stores").innerHTML = `<button class="chip" data-s="" aria-pressed="${!f.stores.length}">Vse trgovine</button>` +
+    meta.chains.filter(c => have.has(c.id)).map(c => `<button class="chip" data-s="${esc(c.id)}" aria-pressed="${f.stores.includes(c.id)}">${esc(c.name)}</button>`).join("");
+  $("cat").innerHTML = '<option value="">Vse</option>' + groupCats().map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join("");
+  $("cat").value = f.cat; $("sort").value = f.sort; $("nocard").checked = f.nocard;
+}
+const until = (o, t) => {
+  if (o.validFrom && o.validFrom > t) return "Velja od " + day(o.validFrom) + (o.validTo ? " do " + day(o.validTo) : "");
+  if (!o.validTo) return o.chain === "hofer" ? "Do razprodaje zalog" : "";
+  return o.validTo === t ? "Velja samo še danes" : "Velja do " + day(o.validTo);
+};
+const need = o => { const c = o.condition || {}; const d = c.description || "";
+  return c.type === "loyaltyCard" ? "Potrebuješ kartico: " + d : c.type === "app" ? "Potrebuješ aplikacijo: " + d : c.type === "coupon" ? "Potrebuješ kupon" : c.type === "multiBuy" ? d.charAt(0).toUpperCase() + d.slice(1) : ""; };
+function card(o, t) {
+  const n = need(o), on = list.some(i => i.id === o.id), img = url(o.imageUrl), src = url(o.sourceUrl);
+  return `<article class="card"><div><div class="pic">${img ? `<img src="${img}" alt="" loading="lazy" decoding="async">` : ""}</div>${o.discountPct ? `<div class="off">−${o.discountPct} %</div>` : ""}</div>
+  <div>${tag(o.chain)}<div class="name">${esc(o.name)}</div>
+  <div><span class="price">${eur(o.price)}</span>${o.regularPrice ? `<s class="old">${eur(o.regularPrice)}</s>` : ""}</div>
+  <div class="sm">${[o.unitPrice && o.unit ? eur(o.unitPrice) + " / " + esc(o.unit) : "", until(o, t)].filter(Boolean).join(" · ")}</div>
+  ${n ? `<span class="need">${esc(n)}</span>` : ""}</div>
+  <div class="act"><button class="btn ${on ? "on" : "main"}" data-add="${esc(o.id)}" aria-pressed="${on}">${on ? "✓ Na seznamu" : "Dodaj na seznam"}</button>${src ? `<a class="btn quiet" href="${src}" target="_blank" rel="noopener noreferrer">Več</a>` : ""}</div></article>`;
+}
+function render() {
+  if (!meta) return;
+  const t = iso(new Date()), q = words($("q").value).map(stem), cats = new Set(groupCats().map(c => c.id));
+  filtered = offers.filter(o => !(o.validTo && o.validTo < t)
+    && (q.length ? q.every(s => o._w.some(w => w.startsWith(s))) : f.cat ? o.category === f.cat : cats.has(o.category))
+    && (!f.stores.length || f.stores.includes(o.chain))
+    && (!f.nocard || !["loyaltyCard", "app", "coupon"].includes(o.condition?.type)));
+  const inf = Infinity, by = {
+    disc: (a, b) => (b.discountPct || 0) - (a.discountPct || 0) || a.price - b.price,
+    price: (a, b) => a.price - b.price,
+    unit: (a, b) => (a.unit === "kos" || !a.unitPrice ? inf : a.unitPrice) - (b.unit === "kos" || !b.unitPrice ? inf : b.unitPrice) || a.price - b.price || 0,
+    end: (a, b) => (a.validTo || "9").localeCompare(b.validTo || "9") || (b.discountPct || 0) - (a.discountPct || 0)
+  }[f.sort];
+  filtered.sort((a, b) => { const r = by(a, b); return Number.isNaN(r) ? a.price - b.price : r; });
+  const srch = q.length > 0;
+  $("groups").hidden = srch; $("cat").disabled = srch;
+  $("count").textContent = plural(filtered.length, "akcija", "akciji", "akcije", "akcij") + (srch ? " za »" + $("q").value.trim() + "« v vseh skupinah" : "");
+  draw(t);
+}
+function draw(t = iso(new Date())) {
+  $("list").innerHTML = filtered.slice(0, shown).map(o => card(o, t)).join("") || '<p class="empty">Za to izbiro ni akcij. Poskusi z drugo besedo ali trgovino.</p>';
+  $("more").hidden = filtered.length <= shown;
+}
+const reset = () => { shown = 40; saveF(); render(); };
+$("groups").onclick = e => { const b = e.target.closest("[data-g]"); if (b) { f.group = b.dataset.g; f.cat = ""; setup(); reset(); } };
+$("stores").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; const s = b.dataset.s;
+  f.stores = !s ? [] : f.stores.includes(s) ? f.stores.filter(x => x !== s) : [...f.stores, s];
+  for (const c of $("stores").children) c.setAttribute("aria-pressed", c.dataset.s ? f.stores.includes(c.dataset.s) : !f.stores.length);
+  reset(); };
+$("cat").onchange = e => { f.cat = e.target.value; reset(); };
+$("sort").onchange = e => { f.sort = e.target.value; reset(); };
+$("nocard").onchange = e => { f.nocard = e.target.checked; reset(); };
+let tm; $("q").oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (view !== "akcije") go("akcije"); shown = 40; render(); scrollTo(0, 0); }, 180); };
+$("q").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
+$("more").onclick = () => { shown += 40; draw(); };
+$("list").onclick = e => { const b = e.target.closest("[data-add]"); if (!b) return;
+  const id = b.dataset.add, i = list.findIndex(x => x.id === id), o = offers.find(x => x.id === id);
+  if (i >= 0) list.splice(i, 1); else list.push({ id, name: o.name, chain: o.chain, price: o.price, to: o.validTo, need: need(o), done: false });
+  const on = i < 0; b.className = "btn " + (on ? "on" : "main"); b.textContent = on ? "✓ Na seznamu" : "Dodaj na seznam"; b.setAttribute("aria-pressed", on); saveList(); };
+document.addEventListener("error", e => { if (e.target.tagName === "IMG" && e.target.closest(".pic,.box")) e.target.remove(); }, true);
+
+/* ---------- moj seznam ---------- */
+function saveList() { store.set("seznam", list); const n = list.filter(i => !i.done).length; $("badge").hidden = !n; $("badge").textContent = n; }
+function drawList() {
+  const t = iso(new Date()), g = new Map();
+  list.forEach((it, i) => { const k = it.chain || ""; if (!g.has(k)) g.set(k, []); g.get(k).push([it, i]); });
+  const sum = list.filter(i => !i.done && i.price).reduce((s, i) => s + i.price, 0);
+  $("v-seznam").innerHTML = `<form class="add" id="addf"><input id="addt" placeholder="Dodaj, npr. kruh" aria-label="Dodaj na seznam" autocomplete="off"><button class="btn main">Dodaj</button></form>` +
+    ([...g].map(([k, its]) => `<div class="box"><h3>${k ? tag(k) : "Ostalo"}</h3>` + its.map(([it, i]) => {
+      const sub = [it.price ? eur(it.price) : "", it.to ? (it.to < t ? "akcija je potekla" : "do " + day(it.to)) : "", it.need || ""].filter(Boolean).join(" · ");
+      return `<div class="item ${it.done ? "done" : ""}"><label class="chk"><input type="checkbox" data-i="${i}" ${it.done ? "checked" : ""}><span><span class="t">${esc(it.name)}</span>${sub ? `<br><span class="sm">${esc(sub)}</span>` : ""}</span></label><button class="x" data-del="${i}" aria-label="Odstrani ${esc(it.name)}">×</button></div>`; }).join("") + "</div>").join("")
+      || '<p class="empty">Seznam je prazen. Pri akciji pritisni »Dodaj na seznam« ali zgoraj vpiši svoje.</p>') +
+    (list.length ? `<p class="count">${sum ? "Skupaj po akcijskih cenah: <b>" + eur(sum) + "</b> (po en kos)" : ""}</p><div class="acts"><button class="btn" id="share">Pošlji seznam</button>${list.some(i => i.done) ? '<button class="btn quiet" id="clr">Odstrani kupljeno</button>' : ""}</div>` : "");
+  $("addf").onsubmit = e => { e.preventDefault(); const v = $("addt").value.trim(); if (v) { list.push({ id: "m" + Date.now(), name: v, done: false }); saveList(); drawList(); $("addt").focus(); } };
+  if ($("share")) $("share").onclick = async () => {
+    const text = "Nakupovalni seznam\n" + [...g].map(([k, its]) => { const l = its.filter(([x]) => !x.done); return l.length ? "\n" + (k ? chain(k).name : "Ostalo") + "\n" + l.map(([x]) => "• " + x.name + (x.price ? " – " + eur(x.price) : "")).join("\n") : ""; }).filter(Boolean).join("\n");
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $("share").textContent = "Kopirano"; } } catch {} };
+  if ($("clr")) $("clr").onclick = () => { list = list.filter(i => !i.done); saveList(); drawList(); };
+}
+$("v-seznam").addEventListener("change", e => { if (e.target.dataset.i) { list[e.target.dataset.i].done = e.target.checked; saveList(); drawList(); } });
+$("v-seznam").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) { list.splice(+b.dataset.del, 1); saveList(); drawList(); } });
+
+/* ---------- kuponi ---------- */
+function tidy(c) {
+  let s = (c.conditions || "").trim();
+  while (s.toLowerCase().startsWith(c.title.toLowerCase())) s = s.slice(c.title.length).trim();
+  if (/Pojdi na vrh/.test(s)) s = s.slice(0, Math.max(s.lastIndexOf("."), s.lastIndexOf("!")) + 1);
+  else if (s && !/[.!?]$/.test(s)) s += " …";
+  return s;
+}
+function drawCoupons() {
+  const t = iso(new Date()), cs = coupons.filter(c => !(c.validTo && c.validTo < t));
+  $("v-kuponi").innerHTML = '<h2>Kuponi in ugodnosti</h2>' + (cs.map(c => {
+    const txt = tidy(c), img = url(c.imageUrl), src = url(c.sourceUrl), when = c.validTo ? "Velja do " + day(c.validTo) : "Datum preveri na kuponu ali pri trgovcu";
+    return `<div class="box">${tag(c.chain)}<h3 style="margin-top:6px">${esc(c.title.replace(/ #\d+$/, ""))}</h3><p class="sm">${when}</p>${img ? `<img class="cup" src="${img}" alt="Slika kupona" loading="lazy">` : ""}${txt.length > 420 ? `<details><summary>Pogoji kupona</summary><p>${esc(txt)}</p></details>` : `<p>${esc(txt)}</p>`}${src ? `<div class="acts"><a class="btn quiet" href="${src}" target="_blank" rel="noopener noreferrer">Odpri pri trgovcu</a></div>` : ""}</div>`; }).join("")
+    || '<p class="empty">Trenutno ni kuponov.</p>');
+}
+
+/* ---------- pomoč ---------- */
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(navigator.userAgent);
+const steps = () => isIOS
+  ? "<ol><li>To stran odpri v <b>Safariju</b>.</li><li>Pritisni gumb <b>Deli</b> (kvadrat s puščico navzgor). Če ga ne vidiš, najprej pritisni <b>…</b></li><li>Izberi <b>Dodaj na začetni zaslon</b> in potrdi z <b>Dodaj</b>.</li></ol>"
+  : isAndroid ? "<ol><li>To stran odpri v <b>Chromu</b>.</li><li>Zgoraj desno pritisni <b>⋮</b>.</li><li>Izberi <b>Dodaj na začetni zaslon</b> in potrdi.</li></ol>"
+  : "<p>Stran odpri na telefonu in jo v meniju brskalnika dodaj na začetni zaslon. V Chromu ali Edgeu na računalniku pritisni ikono za namestitev v naslovni vrstici.</p>";
+let prompt_ = null;
+function drawInstall() {
+  const el = $("install"); el.hidden = standalone() || store.get("brezIkone", false) || !location.protocol.startsWith("http"); if (el.hidden) return;
+  el.innerHTML = `<img src="icon-192.png" alt=""><div><b>Dodaj ikono na zaslon</b><br><span class="sm">Akcije nato odpreš z enim dotikom.</span></div><div id="steps" style="grid-column:1/-1" hidden>${steps()}</div><div class="act"><button class="btn main" id="inst">${prompt_ ? "Dodaj" : "Pokaži, kako"}</button><button class="btn quiet" id="noinst">Ne zdaj</button></div>`;
+  $("inst").onclick = async () => { if (prompt_) { prompt_.prompt(); const r = await prompt_.userChoice; prompt_ = null; if (r.outcome === "accepted") el.hidden = true; else drawInstall(); } else { $("steps").hidden = false; $("inst").hidden = true; } };
+  $("noinst").onclick = () => { store.set("brezIkone", true); el.hidden = true; };
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt_ = e; drawInstall(); });
+addEventListener("appinstalled", () => { $("install").hidden = true; });
+function drawHelp() {
+  const big = document.documentElement.classList.contains("big");
+  const cards = (guide?.apps || []).filter(a => a.recommendation === "Namesti" && a.chain !== "other");
+  $("v-pomoc").innerHTML = `<h2>Velikost črk</h2><div class="acts"><button class="chip" data-big="0" aria-pressed="${!big}">Običajne</button><button class="chip" data-big="1" aria-pressed="${big}">Velike</button></div>` +
+    (standalone() ? "" : `<h2>Ikona na zaslonu</h2><div class="box">${steps()}</div>`) +
+    `<h2>Kako deluje</h2><div class="box"><p>Akcije se same osvežijo večkrat na dan. Rumena oznaka pove, da za ceno potrebuješ kartico ali aplikacijo oziroma moraš kupiti več kosov.</p><p>Seznam se shrani samo na tej napravi.</p><p>Cene so informativne. Velja cena v trgovini.</p></div>` +
+    (cards.length ? "<h2>Kartice, ki se splačajo</h2>" + cards.map(a => { const l = isIOS ? a.links.ios : isAndroid ? a.links.android : null, u = url(l || a.links.web);
+      return `<div class="box">${tag(a.chain)}<h3 style="margin-top:6px">${esc(a.program)}</h3><p>${esc(a.summary)}</p>${u ? `<div class="acts"><a class="btn quiet" href="${u}" target="_blank" rel="noopener noreferrer">${l ? "Odpri aplikacijo " + esc(a.appName) : "Več o kartici"}</a></div>` : ""}</div>`; }).join("") : "") +
+    (meta ? "<h2>Trgovine in katalogi</h2><div class=\"box\">" + meta.sources.map(s => { const c = chain(s.chain), n = offers.filter(o => o.chain === s.chain).length;
+      return `<div class="st"><span><b>${esc(c.name)}</b><br><span class="sm">${n ? plural(n, "akcija", "akciji", "akcije", "akcij") : "Akcije trenutno niso na voljo"}</span></span><a class="btn quiet" href="${url(c.catalogUrl)}" target="_blank" rel="noopener noreferrer">Katalog</a></div>`; }).join("") + "</div>" : "");
+}
+$("v-pomoc").addEventListener("click", e => { const b = e.target.closest("[data-big]"); if (b) { const v = b.dataset.big === "1"; document.documentElement.classList.toggle("big", v); store.set("velike", v); drawHelp(); } });
+
+/* ---------- meni ---------- */
+let view = "akcije";
+const TITLES = { akcije: "Akcije", seznam: "Moj seznam", kuponi: "Kuponi", pomoc: "Pomoč" };
+function go(v) {
+  view = v;
+  for (const k in TITLES) $("v-" + k).hidden = k !== v;
+  for (const b of document.querySelectorAll("nav button")) b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  $("title").textContent = TITLES[v]; $("q").hidden = v !== "akcije";
+  if (v === "akcije") draw(); if (v === "seznam") drawList(); if (v === "kuponi") drawCoupons(); if (v === "pomoc") drawHelp();
+  scrollTo(0, 0);
+}
+document.querySelector("nav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) go(b.dataset.v); };
+
+if (store.get("velike", false)) document.documentElement.classList.add("big");
+$("title").textContent = TITLES.akcije; document.querySelector('nav [data-v="akcije"]').setAttribute("aria-current", "page");
+saveList(); drawInstall(); load();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - loadedAt > 36e5) load(); });
+if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") navigator.serviceWorker?.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

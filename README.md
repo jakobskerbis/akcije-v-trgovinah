@@ -13,6 +13,7 @@ Aplikacija ima dve sekciji. **Živila in vsakdanje potrebščine** zajema hrano,
 | iPad / iPhone | SwiftUI (iOS/iPadOS 18+) | `.ipa` + Sideloadly ([navodila](#ipad-sideloadly)) |
 | Android | Flutter | `.apk` ([navodila](#android)) |
 | Windows | Flutter | `.zip` ([navodila](#windows)) |
+| Splet (za deljenje) | HTML/JS (PWA) | <https://jakobskerbis.github.io/akcije-v-trgovinah/>, »Dodaj na začetni zaslon« |
 
 Podatke zbira **strežniški del** (`scraper/`) v GitHub Actions vsakih 6 ur, ne telefon. Aplikacije prenesejo samo pripravljene JSON datoteke.
 
@@ -29,7 +30,7 @@ Podatke zbira **strežniški del** (`scraper/`) v GitHub Actions vsakih 6 ur, ne
 
 ## Viri
 
-Stanje 14. 10. 2026. Trenutno stanje vsakega vira je v `meta.json` in na strani <https://jakobskerbis.github.io/akcije-v-trgovinah/>.
+Stanje 14. 10. 2026. Trenutno stanje vsakega vira je v `meta.json` in na strani <https://jakobskerbis.github.io/akcije-v-trgovinah/stanje.html>.
 
 | Veriga | Vir | Opomba |
 |---|---|---|
@@ -170,7 +171,7 @@ Spremembe se prenesejo ob vsaki spremembi in vsakih 20 s, ko je aplikacija odprt
 ```
 scraper/        Python zajem (adapterji, razvrščanje, testi + fixtures)
 data/guide.json vodič (urejaš tukaj)
-web/            preprosta statusna stran za GitHub Pages
+web/            spletna aplikacija (index.html, ikone, sw.js) in statusna stran (stanje.html) za GitHub Pages
 ios/            SwiftUI aplikacija (XcodeGen project.yml, testi, UI test in skripta za posnetke)
 flutter_app/    Flutter aplikacija za Android in Windows
 tools/          pomožne skripte (demo podatki za posnetke zaslona)

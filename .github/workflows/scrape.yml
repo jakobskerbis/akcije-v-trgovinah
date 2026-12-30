@@ -61,7 +61,7 @@ jobs:
           if [ -f public/report.md ]; then cat public/report.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Statična stran
-        run: cp web/index.html public/index.html && touch public/.nojekyll
+        run: cp -r web/. public/ && touch public/.nojekyll
 
       - name: Shrani v vejo data (en sam commit, brez rasti zgodovine)
         run: |

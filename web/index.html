@@ -161,7 +161,7 @@ function unitOf(o) {
   if (o.chain !== "mercator") return o.unitPrice && o.unit ? [o.unitPrice, o.unit] : null;
   if (o.packSize === "za kg") return [o.price, "kg"];
   const m = [...o.name.matchAll(/(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|dl|l)(?![a-zčšž0-9])/gi)];
-  if (m.length !== 1) return null;
+  if (m.length !== 1 || /\d,?\s+$/.test(o.name.slice(0, m[0].index))) return null; // "0, 75 l" ipd. so tipkarske napake
   const u = m[0][3].toLowerCase(), q = (+m[0][1] || 1) * parseFloat(m[0][2].replace(",", ".")) * { kg: 1, g: .001, l: 1, dl: .1, cl: .01, ml: .001 }[u];
   return q > 0 ? [o.price / q, u.endsWith("g") ? "kg" : "l"] : null;
 }
